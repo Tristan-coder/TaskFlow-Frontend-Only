@@ -1,0 +1,438 @@
+{
+  "http": {
+    "v1.1.3": {
+      "syntheticAccounts": 1000,
+      "authenticatedClients": 100,
+      "negative": {
+        "readOtherWorkspace": 404,
+        "writeOtherWorkspace": 404
+      },
+      "competingMoves": [
+        200,
+        409
+      ],
+      "largeRosterLookup": true,
+      "phases": [
+        {
+          "name": "hot-workspace reads",
+          "clients": 36,
+          "seconds": 14.36,
+          "requests_per_second": 37.6,
+          "count": 540,
+          "errors": 0,
+          "p50_ms": 903.93,
+          "p95_ms": 1048.63,
+          "p99_ms": 3423.93,
+          "median_bytes": 6731,
+          "byKind": {
+            "dashboard": {
+              "count": 108,
+              "errors": 0,
+              "p50_ms": 927.8,
+              "p95_ms": 3423.93,
+              "p99_ms": 4906.24,
+              "median_bytes": 6535
+            },
+            "board": {
+              "count": 108,
+              "errors": 0,
+              "p50_ms": 907.74,
+              "p95_ms": 1030.36,
+              "p99_ms": 1071.76,
+              "median_bytes": 52703
+            },
+            "my_tasks": {
+              "count": 108,
+              "errors": 0,
+              "p50_ms": 911.08,
+              "p95_ms": 1046.91,
+              "p99_ms": 1115.05,
+              "median_bytes": 6731
+            },
+            "inbox": {
+              "count": 108,
+              "errors": 0,
+              "p50_ms": 887.42,
+              "p95_ms": 997.81,
+              "p99_ms": 1025.09,
+              "median_bytes": 5455
+            },
+            "task_detail": {
+              "count": 108,
+              "errors": 0,
+              "p50_ms": 821.42,
+              "p95_ms": 1019.53,
+              "p99_ms": 1047.52,
+              "median_bytes": 17002
+            }
+          },
+          "unexpectedStatuses": {}
+        },
+        {
+          "name": "mixed across workspaces",
+          "clients": 100,
+          "seconds": 23.15,
+          "requests_per_second": 34.6,
+          "count": 800,
+          "errors": 0,
+          "p50_ms": 2444.87,
+          "p95_ms": 4175.9,
+          "p99_ms": 8590.82,
+          "median_bytes": 5704,
+          "byKind": {
+            "dashboard": {
+              "count": 100,
+              "errors": 0,
+              "p50_ms": 3033.57,
+              "p95_ms": 9440.63,
+              "p99_ms": 10594.04,
+              "median_bytes": 5721
+            },
+            "board": {
+              "count": 200,
+              "errors": 0,
+              "p50_ms": 2161.88,
+              "p95_ms": 2861.5,
+              "p99_ms": 7303.87,
+              "median_bytes": 52459
+            },
+            "my_tasks": {
+              "count": 100,
+              "errors": 0,
+              "p50_ms": 2379.74,
+              "p95_ms": 2886.02,
+              "p99_ms": 2923.44,
+              "median_bytes": 5847
+            },
+            "inbox": {
+              "count": 100,
+              "errors": 0,
+              "p50_ms": 2577.63,
+              "p95_ms": 2828.78,
+              "p99_ms": 2872.44,
+              "median_bytes": 5420
+            },
+            "task_detail": {
+              "count": 100,
+              "errors": 0,
+              "p50_ms": 2588.93,
+              "p95_ms": 2849.55,
+              "p99_ms": 2888.51,
+              "median_bytes": 16991
+            },
+            "create_task": {
+              "count": 200,
+              "errors": 0,
+              "p50_ms": 2307.85,
+              "p95_ms": 2827.22,
+              "p99_ms": 2881.03,
+              "median_bytes": 402
+            }
+          },
+          "unexpectedStatuses": {}
+        },
+        {
+          "name": "same workspace, different project writes",
+          "clients": 48,
+          "seconds": 11.33,
+          "requests_per_second": 33.9,
+          "count": 384,
+          "errors": 0,
+          "p50_ms": 1188.92,
+          "p95_ms": 2124.14,
+          "p99_ms": 4208.73,
+          "median_bytes": 394,
+          "byKind": {
+            "create_task": {
+              "count": 384,
+              "errors": 0,
+              "p50_ms": 1188.92,
+              "p95_ms": 2124.14,
+              "p99_ms": 4208.73,
+              "median_bytes": 394
+            }
+          },
+          "unexpectedStatuses": {}
+        }
+      ]
+    },
+    "v1.2.0": {
+      "syntheticAccounts": 1000,
+      "authenticatedClients": 100,
+      "negative": {
+        "readOtherWorkspace": 404,
+        "writeOtherWorkspace": 404
+      },
+      "competingMoves": [
+        200,
+        409
+      ],
+      "largeRosterLookup": true,
+      "phases": [
+        {
+          "name": "hot-workspace reads",
+          "clients": 36,
+          "seconds": 18.91,
+          "requests_per_second": 28.5,
+          "count": 540,
+          "errors": 0,
+          "p50_ms": 1157.16,
+          "p95_ms": 1393.16,
+          "p99_ms": 4306.22,
+          "median_bytes": 4656,
+          "byKind": {
+            "dashboard": {
+              "count": 108,
+              "errors": 0,
+              "p50_ms": 1215.36,
+              "p95_ms": 4306.22,
+              "p99_ms": 6083.17,
+              "median_bytes": 3693
+            },
+            "board": {
+              "count": 108,
+              "errors": 0,
+              "p50_ms": 1144.79,
+              "p95_ms": 1370.62,
+              "p99_ms": 1430.84,
+              "median_bytes": 38995
+            },
+            "my_tasks": {
+              "count": 108,
+              "errors": 0,
+              "p50_ms": 1132.45,
+              "p95_ms": 1330.35,
+              "p99_ms": 1371.01,
+              "median_bytes": 4656
+            },
+            "inbox": {
+              "count": 108,
+              "errors": 0,
+              "p50_ms": 1156.34,
+              "p95_ms": 1343.29,
+              "p99_ms": 1354.34,
+              "median_bytes": 5455
+            },
+            "task_detail": {
+              "count": 108,
+              "errors": 0,
+              "p50_ms": 1064.47,
+              "p95_ms": 1333.78,
+              "p99_ms": 1370.04,
+              "median_bytes": 1681
+            }
+          },
+          "unexpectedStatuses": {}
+        },
+        {
+          "name": "mixed across workspaces",
+          "clients": 100,
+          "seconds": 30.22,
+          "requests_per_second": 26.5,
+          "count": 800,
+          "errors": 0,
+          "p50_ms": 2243.93,
+          "p95_ms": 8204.15,
+          "p99_ms": 15994.74,
+          "median_bytes": 3697,
+          "byKind": {
+            "dashboard": {
+              "count": 100,
+              "errors": 0,
+              "p50_ms": 5932.3,
+              "p95_ms": 16735.99,
+              "p99_ms": 17520.35,
+              "median_bytes": 3693
+            },
+            "board": {
+              "count": 200,
+              "errors": 0,
+              "p50_ms": 2202.42,
+              "p95_ms": 3424.94,
+              "p99_ms": 3529.53,
+              "median_bytes": 38748
+            },
+            "my_tasks": {
+              "count": 100,
+              "errors": 0,
+              "p50_ms": 2366.43,
+              "p95_ms": 3425.24,
+              "p99_ms": 3530.66,
+              "median_bytes": 4365
+            },
+            "inbox": {
+              "count": 100,
+              "errors": 0,
+              "p50_ms": 2160.87,
+              "p95_ms": 3455.33,
+              "p99_ms": 3535.07,
+              "median_bytes": 5420
+            },
+            "task_detail": {
+              "count": 100,
+              "errors": 0,
+              "p50_ms": 2158.37,
+              "p95_ms": 3379.28,
+              "p99_ms": 3496.55,
+              "median_bytes": 1681
+            },
+            "create_task": {
+              "count": 200,
+              "errors": 0,
+              "p50_ms": 2191.1,
+              "p95_ms": 3428.75,
+              "p99_ms": 3529.32,
+              "median_bytes": 402
+            }
+          },
+          "unexpectedStatuses": {}
+        },
+        {
+          "name": "same workspace, different project writes",
+          "clients": 48,
+          "seconds": 15.62,
+          "requests_per_second": 24.6,
+          "count": 384,
+          "errors": 0,
+          "p50_ms": 1343.78,
+          "p95_ms": 4204.01,
+          "p99_ms": 8601.97,
+          "median_bytes": 394,
+          "byKind": {
+            "create_task": {
+              "count": 384,
+              "errors": 0,
+              "p50_ms": 1343.78,
+              "p95_ms": 4204.01,
+              "p99_ms": 8601.97,
+              "median_bytes": 394
+            }
+          },
+          "unexpectedStatuses": {}
+        }
+      ]
+    }
+  },
+  "controller_probe": {
+    "v1.1.3": {
+      "dashboard": {
+        "query_count_range": [
+          15,
+          15
+        ],
+        "median_ms": 36.034,
+        "p95_ms": 42.417,
+        "response_bytes": 6168,
+        "metrics": {
+          "projects": 24,
+          "tasks": 34800,
+          "done": 8568,
+          "overdue": 11784,
+          "assigned": 96,
+          "statuses": {
+            "TODO": 9095,
+            "IN_PROGRESS": 8569,
+            "IN_REVIEW": 8568,
+            "DONE": 8568
+          }
+        }
+      },
+      "my_tasks": {
+        "query_count_range": [
+          15,
+          15
+        ],
+        "median_ms": 37.294,
+        "p95_ms": 43.467,
+        "response_bytes": 6364
+      },
+      "board": {
+        "query_count_range": [
+          22,
+          22
+        ],
+        "median_ms": 54.362,
+        "p95_ms": 84.023,
+        "response_bytes": 53073
+      },
+      "task_detail": {
+        "query_count_range": [
+          11,
+          11
+        ],
+        "median_ms": 11.759,
+        "p95_ms": 12.145,
+        "response_bytes": 16621
+      },
+      "inbox": {
+        "query_count_range": [
+          2,
+          2
+        ],
+        "median_ms": 10.251,
+        "p95_ms": 12.647,
+        "response_bytes": 5030
+      }
+    },
+    "v1.2.0": {
+      "dashboard": {
+        "query_count_range": [
+          13,
+          13
+        ],
+        "median_ms": 9.633,
+        "p95_ms": 11.428,
+        "response_bytes": 3313,
+        "metrics": {
+          "projects": 24,
+          "tasks": 34800,
+          "done": 8568,
+          "overdue": 11784,
+          "assigned": 96,
+          "statuses": {
+            "TODO": 9095,
+            "IN_PROGRESS": 8569,
+            "IN_REVIEW": 8568,
+            "DONE": 8568
+          }
+        }
+      },
+      "my_tasks": {
+        "query_count_range": [
+          9,
+          9
+        ],
+        "median_ms": 5.521,
+        "p95_ms": 6.35,
+        "response_bytes": 4324
+      },
+      "board": {
+        "query_count_range": [
+          20,
+          20
+        ],
+        "median_ms": 35.654,
+        "p95_ms": 88.17,
+        "response_bytes": 39345
+      },
+      "task_detail": {
+        "query_count_range": [
+          12,
+          12
+        ],
+        "median_ms": 6.749,
+        "p95_ms": 11.302,
+        "response_bytes": 2483
+      },
+      "inbox": {
+        "query_count_range": [
+          2,
+          2
+        ],
+        "median_ms": 10.297,
+        "p95_ms": 11.946,
+        "response_bytes": 5030
+      }
+    }
+  }
+}

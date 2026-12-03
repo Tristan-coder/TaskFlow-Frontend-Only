@@ -1,0 +1,62 @@
+services:
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: taskflow
+      POSTGRES_USER: taskflow
+      POSTGRES_PASSWORD: taskflow_local_only
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U taskflow -d taskflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - data:/var/lib/postgresql
+  mail:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:8025:8025"]
+  app:
+    build: .
+    working_dir: /app
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: taskflow
+      DB_USERNAME: taskflow
+      DB_PASSWORD: taskflow_local_only
+      MAIL_HOST: mail
+      MAIL_PORT: 1025
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["./:/app"]
+    command: ["php", "artisan", "serve", "--no-reload", "--host=0.0.0.0", "--port=8080"]
+  worker:
+    build: .
+    working_dir: /app
+    depends_on:
+      db: { condition: service_healthy }
+    environment: &background_db
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: taskflow
+      DB_USERNAME: taskflow
+      DB_PASSWORD: taskflow_local_only
+    volumes: ["./:/app"]
+    command: ["php", "artisan", "queue:work", "database", "--sleep=1", "--tries=4", "--timeout=30"]
+  scheduler:
+    build: .
+    working_dir: /app
+    depends_on:
+      db: { condition: service_healthy }
+    environment: *background_db
+    volumes: ["./:/app"]
+    command: ["php", "artisan", "schedule:work"]
+  assets:
+    image: node:24
+    working_dir: /app
+    volumes: ["./:/app"]
+    profiles: ["tools"]
+    command: ["sh", "-lc", "npm ci && npm run build:container"]
+volumes:
+  data:
